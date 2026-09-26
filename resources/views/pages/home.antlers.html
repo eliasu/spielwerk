@@ -1,13 +1,25 @@
 {{# Intro #}}
-{{ partial:components/section padding_top="large" }}
-    {{ partial:components/content-wrapper }}
-        {{ partial:components/eyebrow }}{{ eyebrow }}{{ /partial:components/eyebrow }}
-        {{ partial:components/heading tag="h1" variant="display" max_width="16" }}{{ heading }}{{ /partial:components/heading }}
-        {{ partial:components/paragraph variant="large" max_width="48" }}{{ text }}{{ /partial:components/paragraph }}
-        {{ partial:components/button-wrapper }}
-            {{ buttons scope="button" }}
-                {{ partial:components/button element="link" :href="button:link" :emphasis="first ? 'primary' : 'secondary'" }}{{ button:label }}{{ /partial:components/button }}
-            {{ /buttons }}
-        {{ /partial:components/button-wrapper }}
-    {{ /partial:components/content-wrapper }}
+{{ partial:components/section-intro-main :text="intro_text" :meta="intro_meta" :cards="intro_cards" }}
+
+{{# Projects #}}
+<div class="section-project_list">
+    {{ collection:projects scope="project" }}
+        {{ unless no_results }}{{ partial:components/section-project :project="project" }}{{ /unless }}
+    {{ /collection:projects }}
+</div>
+
+{{# Werkstatt and team #}}
+{{ partial:components/section padding_top="large" padding_bottom="none" }}
+    {{ partial:components/content-werkstatt :heading="werkstatt_heading" :text="werkstatt_text" :images="collage" }}
+    {{ partial:components/content-team :eyebrow="team_eyebrow" :heading="team_heading" :text="team_text" }}
+{{ /partial:components/section }}
+
+{{# References #}}
+{{ partial:components/section }}
+    {{ partial:components/content-references :heading="references_heading" }}
+{{ /partial:components/section }}
+
+{{# Enquiry #}}
+{{ partial:components/section }}
+    {{ partial:components/content-enquiry :heading="enquiry_heading" :text="enquiry_text" :email="contact:email" }}
 {{ /partial:components/section }}

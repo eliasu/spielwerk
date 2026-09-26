@@ -1,0 +1,16 @@
+title: Contact
+fields:
+  -
+    handle: email
+    field:
+      type: text
+      input_type: email
+      display: Email
+      instructions: 'Adresse für direkte Anfragen, erscheint neben dem Formular.'
+  -
+    handle: city
+    field:
+      type: text
+      display: City
+      instructions: 'Stadt der Werkstatt, erscheint in der Fußzeile.'
+      character_limit: 40

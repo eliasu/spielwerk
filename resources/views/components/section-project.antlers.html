@@ -1,0 +1,39 @@
+---
+# Project entry from the `projects` collection.
+project: null
+class: null
+---
+{{# Layout variant, tone and placeholder colours come from the project's position in `.section-project_list`.
+    JS: resources/js/components/section-project.ts #}}
+{{ if view:project }}
+{{ _name = view:project:short_title ?? view:project:title }}
+<article class="section-project_wrap{{ if view:class }} {{ view:class }}{{ /if }}" id="{{ view:project:slug }}" data-chapter="{{ _name }}" data-project="{{ view:project:slug }}">
+    <div class="section-project_grid">
+        <header class="section-project_head">
+            {{ partial:components/paragraph variant="small" class="section-project_kicker" }}<span class="js-chapter-num"></span> — Exponat{{ if view:project:year }} · {{ view:project:year }}{{ /if }}{{ /partial:components/paragraph }}
+            {{ partial:components/heading tag="h2" variant="display" class="section-project_title" }}{{ view:project:title }}{{ /partial:components/heading }}
+            {{ partial:components/paragraph variant="h5" max_width="30" class="section-project_lead" }}{{ view:project:lead }}{{ /partial:components/paragraph }}
+        </header>
+        {{ partial:components/paragraph variant="h3" max_width="22" class="section-project_statement" }}{{ view:project:statement }}{{ /partial:components/paragraph }}
+        {{ partial:components/rich-text max_width="38" class="section-project_body" }}{{ view:project:body }}{{ /partial:components/rich-text }}
+        {{ partial:components/media :file="view:project:video" :poster="view:project:poster" label="Video hochkant" :cursor="_name" class="section-project_media is-video" }}
+        {{ partial:components/media :file="view:project:image_a" label="Foto A" :cursor="_name" class="section-project_media is-a" }}
+        {{ partial:components/media :file="view:project:image_b" label="Foto B" :cursor="_name" class="section-project_media is-b" }}
+        {{ partial:components/media :file="view:project:image_c" label="Foto C" :cursor="_name" class="section-project_media is-c" }}
+        <footer class="section-project_foot">
+            {{ if view:project:facts }}
+            <dl class="section-project_facts">
+                {{ view:project:facts scope="fact" }}
+                <div>
+                    <dt class="text-style-small">{{ fact:label }}</dt>
+                    <dd class="text-style-h6">{{ fact:value }}{{ if fact:note }}<small>{{ fact:note }}</small>{{ /if }}</dd>
+                </div>
+                {{ /view:project:facts }}
+            </dl>
+            {{ /if }}
+            {{ _attrs = 'data-project="' + view:project:slug + '"' }}
+            {{ partial:components/button element="link" variant="link" href="#anfrage" class="section-project_cta text-style-h4" :attrs="_attrs" }}{{ _name }} anfragen <span aria-hidden="true">→</span>{{ /partial:components/button }}
+        </footer>
+    </div>
+</article>
+{{ /if }}

@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spielwerk – Interaktive Exponate für Veranstaltungen</title>
+  <meta name="description" content="Handgebaute interaktive Exponate zum Mieten: die Technomaschine, die Lichtspielkiste, ein interaktives Kaleidoskop und mehr – für Festivals, Partys und Events.">
+  <meta name="theme-color" content="#EEE7DA">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    // Modus vor dem ersten Rendern setzen (gespeicherte Wahl, sonst System)
+    try { var m = localStorage.getItem('spielwerk-mode'); } catch (e) {}
+    document.documentElement.dataset.mode = m || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <div class="header__blend">
+      <a href="#top" class="logo" aria-label="Spielwerk – nach oben">Spielwerk</a>
+      <div class="header__now mono" aria-live="polite">
+        <span class="header__num">00</span>
+        <span class="header__name">Intro</span>
+      </div>
+    </div>
+    <div class="header__actions">
+      <button class="mode-toggle mono" type="button" aria-pressed="false" aria-label="Dunkles Design einschalten">
+        <span class="mode-toggle__dot" aria-hidden="true"></span>
+        <span class="mode-toggle__label">Hell</span>
+      </button>
+      <a href="#anfrage" class="btn btn--cta js-request">Anfragen</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ INTRO ============ -->
+    <section class="intro" data-chapter data-name="Intro">
+      <div class="intro__stage">
+        <h1 class="intro__title" aria-label="Spielwerk">
+          <span class="intro__word intro__word--l" aria-hidden="true">Spiel</span>
+          <span class="intro__word intro__word--r" aria-hidden="true">werk</span>
+        </h1>
+
+        <div class="intro__cards">
+          <figure class="media media--portrait intro__card intro__card--l" data-palette="2" data-cursor="Lichtspielkiste"
+            data-label="Video hochkant · 5–8 s Loop · Lichtspielkiste" data-src="" data-poster=""></figure>
+          <figure class="media media--portrait intro__card intro__card--main" data-palette="0" data-cursor="Technomaschine"
+            data-label="Video hochkant · 5–8 s Loop · Leute mit Kopfhörern an der Technomaschine" data-src="" data-poster=""></figure>
+          <figure class="media media--portrait intro__card intro__card--r" data-palette="3" data-cursor="Kaleidoskop"
+            data-label="Video hochkant · 5–8 s Loop · Kaleidoskop in Aktion" data-src="" data-poster=""></figure>
+        </div>
+
+        <div class="intro__foot">
+          <p class="intro__sub">Maschinen zum Mitmachen.<br>Für eure Festivals, Partys und Events.</p>
+          <p class="intro__meta mono">Handgebaut in [Stadt]<br>Interaktive Exponate zum Mieten</p>
+          <p class="intro__hint mono" aria-hidden="true"><span>Scrollen</span><i></i></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJEKTE ============
+         CMS-Vorlage: Jedes <article class="project"> hat exakt denselben Aufbau.
+         Das Layout ergibt sich allein aus der Position (6 Varianten, dann Wiederholung) – siehe style.css "Projekte".
+         Felder: slug, Titel, Lead, Statement, Text, Video hochkant, Bild A, Bild B, Bild C, Eckdaten. -->
+    <div class="projects">
+
+      <!-- Projekt 1 -->
+      <article class="project" id="technomaschine" data-chapter data-exhibit="technomaschine" data-name="Technomaschine V2">
+        <div class="project__grid wrap">
+          <header class="project__head">
+            <p class="kicker mono"><span class="js-num"></span> — Exponat · [Baujahr]</p>
+            <h2 class="project__title">Technomaschine V2</h2>
+            <p class="project__lead">Kopfhörer auf. Ihr seid jetzt der Rave.</p>
+          </header>
+          <p class="project__statement" data-words>Zwei Radios aus den Sechzigern. Knöpfe, Regler, LEDs. Zu viele für zwei Hände – also spielt ihr zusammen. Ohne Vorwissen, ohne Anleitung, ohne Netz.</p>
+          <div class="project__body">
+            <p>Das große Radio macht die Rhythmen, das kleine Seitenradio Klänge, Effekte und Tonhöhe. Alle hören dasselbe über acht Kopfhörer. Drinnen: euer eigener kleiner Rave. Draußen: Stille – und eine Menge Leute, die wissen wollen, warum da alle tanzen.</p><p>Schon unterwegs gewesen, unter anderem auf dem Garbicz Festival.</p>
+          </div>
+          <figure class="media m-video" data-cursor="Technomaschine" data-label="Video hochkant · Leute mit Kopfhörern an der Technomaschine" data-src="" data-poster=""></figure>
+          <figure class="media m-a" data-cursor="Technomaschine" data-label="Foto · Technomaschine V2, Totale" data-src=""></figure>
+          <figure class="media m-b" data-cursor="Technomaschine" data-label="Foto · Hände an Reglern, LEDs" data-src=""></figure>
+          <figure class="media m-c" data-cursor="Technomaschine" data-label="Foto · Tanzende mit Kopfhörern" data-src=""></figure>
+          <footer class="project__foot">
+            <dl class="facts">
+              <div><dt>Personen gleichzeitig</dt><dd>[2–8]</dd></div>
+              <div><dt>Hören</dt><dd>8 Kopfhörer, Silent Disco<br><small>oder über eure Anlage</small></dd></div>
+              <div><dt>Fläche</dt><dd>[… m²]</dd></div>
+              <div><dt>Strom</dt><dd>[1× 230 V]</dd></div>
+              <div><dt>Drinnen / draußen</dt><dd>[…]</dd></div>
+              <div><dt>Aufbau</dt><dd>[… min]</dd></div>
+              <div><dt>Betreuung</dt><dd>[inklusive / optional]</dd></div>
+            </dl>
+            <a href="#anfrage" class="link-cta js-request" data-exhibit="technomaschine">Technomaschine V2 anfragen <span aria-hidden="true">→</span></a>
+          </footer>
+        </div>
+      </article>
+
+      <!-- Projekt 2 -->
+      <article class="project" id="technomaschine-v1" data-chapter data-exhibit="technomaschine-v1" data-name="Technomaschine V1">
+        <div class="project__grid wrap">
+          <header class="project__head">
+            <p class="kicker mono"><span class="js-num"></span> — Exponat · [Baujahr]</p>
+            <h2 class="project__title">Technomaschine V1</h2>
+            <p class="project__lead">Die erste. Das Experiment, mit dem alles anfing.</p>
+          </header>
+          <p class="project__statement" data-words>Ein Radio, ein paar Regler, fünf Kopfhörer – und die Frage, ob Fremde ohne ein Wort zusammen Musik machen. Sie tun es.</p>
+          <div class="project__body">
+            <p>[2–3 Sätze: Wie ist V1 entstanden, was war neu, wo lief sie zuerst? Was unterscheidet sie im Einsatz von V2?]</p>
+          </div>
+          <figure class="media m-video" data-cursor="V1" data-label="Video hochkant · V1 im Einsatz" data-src="" data-poster=""></figure>
+          <figure class="media m-a" data-cursor="V1" data-label="Foto · Technomaschine V1, Totale" data-src=""></figure>
+          <figure class="media m-b" data-cursor="V1" data-label="Foto · V1 Detail" data-src=""></figure>
+          <figure class="media m-c" data-cursor="V1" data-label="Foto · V1 auf einem Festival" data-src=""></figure>
+          <footer class="project__foot">
+            <dl class="facts">
+              <div><dt>Personen gleichzeitig</dt><dd>[2–8]</dd></div>
+              <div><dt>Hören</dt><dd>5 Kopfhörer, Silent Disco<br><small>oder über eure Anlage</small></dd></div>
+              <div><dt>Fläche</dt><dd>[… m²]</dd></div>
+              <div><dt>Strom</dt><dd>[1× 230 V]</dd></div>
+              <div><dt>Drinnen / draußen</dt><dd>[…]</dd></div>
+              <div><dt>Aufbau</dt><dd>[… min]</dd></div>
+              <div><dt>Betreuung</dt><dd>[inklusive / optional]</dd></div>
+            </dl>
+            <a href="#anfrage" class="link-cta js-request" data-exhibit="technomaschine-v1">Technomaschine V1 anfragen <span aria-hidden="true">→</span></a>
+          </footer>
+        </div>
+      </article>
+
+      <!-- Projekt 3 -->
+      <article class="project" id="lichtspielkiste" data-chapter data-exhibit="lichtspielkiste" data-name="Lichtspielkiste">
+        <div class="project__grid wrap">
+          <header class="project__head">
+            <p class="kicker mono"><span class="js-num"></span> — Exponat</p>
+            <h2 class="project__title">Lichtspielkiste</h2>
+            <p class="project__lead">Licht an. Zwei Buttons. Einer gewinnt.</p>
+          </header>
+          <p class="project__statement" data-words>Man versteht sie in drei Sekunden. Nach drei Runden will jeder Revanche. Und plötzlich steht eine Schlange davor.</p>
+          <div class="project__body">
+            <p>Einfache Spiele, gebaut aus LED-Schläuchen – wie früher am Automaten, nur mit mehr Licht. Perfekt für Chill-out-Areas, Foyers und alle, die eine Pause vom Dancefloor brauchen.</p><p>[Welche Spiele genau? z. B. Reaktionsspiel, 1 gegen 1, Highscore …]</p>
+          </div>
+          <figure class="media m-video" data-cursor="Lichtspielkiste" data-label="Video hochkant · Zwei Leute spielen gegeneinander" data-src="" data-poster=""></figure>
+          <figure class="media m-a" data-cursor="Lichtspielkiste" data-label="Foto · Lichtspielkiste im Dunkeln, Totale" data-src=""></figure>
+          <figure class="media m-b" data-cursor="Lichtspielkiste" data-label="Foto · Detail Button" data-src=""></figure>
+          <figure class="media m-c" data-cursor="Lichtspielkiste" data-label="Foto · Leute davor" data-src=""></figure>
+          <footer class="project__foot">
+            <dl class="facts">
+              <div><dt>Spieler*innen</dt><dd>[1–2 pro Spiel]</dd></div>
+              <div><dt>Fläche</dt><dd>[… m²]</dd></div>
+              <div><dt>Strom</dt><dd>[1× 230 V]</dd></div>
+              <div><dt>Drinnen / draußen</dt><dd>[am besten im Dunkeln]</dd></div>
+              <div><dt>Aufbau</dt><dd>[… min]</dd></div>
+              <div><dt>Betreuung</dt><dd>[inklusive / optional]</dd></div>
+            </dl>
+            <a href="#anfrage" class="link-cta js-request" data-exhibit="lichtspielkiste">Lichtspielkiste anfragen <span aria-hidden="true">→</span></a>
+          </footer>
+        </div>
+      </article>
+
+      <!-- Projekt 4 -->
+      <article class="project" id="kaleidoskop" data-chapter data-exhibit="kaleidoskop" data-name="Kaleidoskop">
+        <div class="project__grid wrap">
+          <header class="project__head">
+            <p class="kicker mono"><span class="js-num"></span> — Exponat</p>
+            <h2 class="project__title">Kaleidoskop</h2>
+            <p class="project__lead">Dreh dran. Alles dreht mit.</p>
+          </header>
+          <p class="project__statement" data-words>Ein Kaleidoskop, in das ihr nicht nur reinschaut. Ihr greift ein – und das Muster antwortet.</p>
+          <div class="project__body">
+            <p>[Wie funktioniert die Interaktion? Kurbel, Drehknöpfe, Kamera, Licht? 2–3 Sätze, was man tut und was passiert.]</p>
+          </div>
+          <figure class="media m-video" data-cursor="Kaleidoskop" data-label="Video hochkant · Jemand dreht, das Muster verändert sich" data-src="" data-poster=""></figure>
+          <figure class="media m-a" data-cursor="Kaleidoskop" data-label="Foto · Muster, Nahaufnahme" data-src=""></figure>
+          <figure class="media m-b" data-cursor="Kaleidoskop" data-label="Foto · Das Gerät von außen" data-src=""></figure>
+          <figure class="media m-c" data-cursor="Kaleidoskop" data-label="Foto · Hände an der Mechanik" data-src=""></figure>
+          <footer class="project__foot">
+            <dl class="facts">
+              <div><dt>Personen gleichzeitig</dt><dd>[…]</dd></div>
+              <div><dt>Fläche</dt><dd>[… m²]</dd></div>
+              <div><dt>Strom</dt><dd>[1× 230 V]</dd></div>
+              <div><dt>Drinnen / draußen</dt><dd>[…]</dd></div>
+              <div><dt>Aufbau</dt><dd>[… min]</dd></div>
+              <div><dt>Betreuung</dt><dd>[inklusive / optional]</dd></div>
+            </dl>
+            <a href="#anfrage" class="link-cta js-request" data-exhibit="kaleidoskop">Kaleidoskop anfragen <span aria-hidden="true">→</span></a>
+          </footer>
+        </div>
+      </article>
+
+      <!-- Projekt 5 (Dummy) -->
+      <article class="project" id="dummy-fuenf" data-chapter data-exhibit="dummy-fuenf" data-name="Dummy Fünf">
+        <div class="project__grid wrap">
+          <header class="project__head">
+            <p class="kicker mono"><span class="js-num"></span> — Exponat</p>
+            <h2 class="project__title">Dummy Fünf</h2>
+            <p class="project__lead">[Ein kurzer Satz, der Lust macht.]</p>
+          </header>
+          <p class="project__statement" data-words>[Statement: 2–3 kurze Sätze, die das Erlebnis auf den Punkt bringen. Wird beim Scrollen Wort für Wort sichtbar.]</p>
+          <div class="project__body">
+            <p>[2–4 Sätze: Was ist das Exponat, was macht man damit, für welche Veranstaltungen passt es?]</p>
+          </div>
+          <figure class="media m-video" data-cursor="Dummy" data-label="Video hochkant" data-src="" data-poster=""></figure>
+          <figure class="media m-a" data-cursor="Dummy" data-label="Foto A" data-src=""></figure>
+          <figure class="media m-b" data-cursor="Dummy" data-label="Foto B" data-src=""></figure>
+          <figure class="media m-c" data-cursor="Dummy" data-label="Foto C" data-src=""></figure>
+          <footer class="project__foot">
+            <dl class="facts">
+              <div><dt>Personen gleichzeitig</dt><dd>[…]</dd></div>
+              <div><dt>Fläche</dt><dd>[… m²]</dd></div>
+              <div><dt>Strom</dt><dd>[…]</dd></div>
+              <div><dt>Drinnen / draußen</dt><dd>[…]</dd></div>
+              <div><dt>Aufbau</dt><dd>[… min]</dd></div>
+              <div><dt>Betreuung</dt><dd>[…]</dd></div>
+            </dl>
+            <a href="#anfrage" class="link-cta js-request" data-exhibit="dummy-fuenf">Dummy Fünf anfragen <span aria-hidden="true">→</span></a>
+          </footer>
+        </div>
+      </article>
+
+      <!-- Projekt 6 (Dummy) -->
+      <article class="project" id="dummy-sechs" data-chapter data-exhibit="dummy-sechs" data-name="Dummy-Exponat Sechs">
+        <div class="project__grid wrap">
+          <header class="project__head">
+            <p class="kicker mono"><span class="js-num"></span> — Exponat</p>
+            <h2 class="project__title">Dummy-Exponat Sechs</h2>
+            <p class="project__lead">[Ein kurzer Satz, der Lust macht.]</p>
+          </header>
+          <p class="project__statement" data-words>[Statement: 2–3 kurze Sätze, die das Erlebnis auf den Punkt bringen. Wird beim Scrollen Wort für Wort sichtbar.]</p>
+          <div class="project__body">
+            <p>[2–4 Sätze: Was ist das Exponat, was macht man damit, für welche Veranstaltungen passt es?]</p>
+          </div>
+          <figure class="media m-video" data-cursor="Dummy" data-label="Video hochkant" data-src="" data-poster=""></figure>
+          <figure class="media m-a" data-cursor="Dummy" data-label="Foto A" data-src=""></figure>
+          <figure class="media m-b" data-cursor="Dummy" data-label="Foto B" data-src=""></figure>
+          <figure class="media m-c" data-cursor="Dummy" data-label="Foto C" data-src=""></figure>
+          <footer class="project__foot">
+            <dl class="facts">
+              <div><dt>Personen gleichzeitig</dt><dd>[…]</dd></div>
+              <div><dt>Fläche</dt><dd>[… m²]</dd></div>
+              <div><dt>Strom</dt><dd>[…]</dd></div>
+              <div><dt>Drinnen / draußen</dt><dd>[…]</dd></div>
+              <div><dt>Aufbau</dt><dd>[… min]</dd></div>
+              <div><dt>Betreuung</dt><dd>[…]</dd></div>
+            </dl>
+            <a href="#anfrage" class="link-cta js-request" data-exhibit="dummy-sechs">Dummy-Exponat Sechs anfragen <span aria-hidden="true">→</span></a>
+          </footer>
+        </div>
+      </article>
+
+      <!-- Projekt 7 (Dummy) -->
+      <article class="project" id="dummy-sieben" data-chapter data-exhibit="dummy-sieben" data-name="Dummy Sieben">
+        <div class="project__grid wrap">
+          <header class="project__head">
+            <p class="kicker mono"><span class="js-num"></span> — Exponat</p>
+            <h2 class="project__title">Das siebte Dummy mit langem Namen</h2>
+            <p class="project__lead">[Ein kurzer Satz, der Lust macht.]</p>
+          </header>
+          <p class="project__statement" data-words>[Statement: 2–3 kurze Sätze, die das Erlebnis auf den Punkt bringen. Wird beim Scrollen Wort für Wort sichtbar.]</p>
+          <div class="project__body">
+            <p>[2–4 Sätze: Was ist das Exponat, was macht man damit, für welche Veranstaltungen passt es?]</p>
+          </div>
+          <figure class="media m-video" data-cursor="Dummy" data-label="Video hochkant" data-src="" data-poster=""></figure>
+          <figure class="media m-a" data-cursor="Dummy" data-label="Foto A" data-src=""></figure>
+          <figure class="media m-b" data-cursor="Dummy" data-label="Foto B" data-src=""></figure>
+          <figure class="media m-c" data-cursor="Dummy" data-label="Foto C" data-src=""></figure>
+          <footer class="project__foot">
+            <dl class="facts">
+              <div><dt>Personen gleichzeitig</dt><dd>[…]</dd></div>
+              <div><dt>Fläche</dt><dd>[… m²]</dd></div>
+              <div><dt>Strom</dt><dd>[…]</dd></div>
+              <div><dt>Drinnen / draußen</dt><dd>[…]</dd></div>
+              <div><dt>Aufbau</dt><dd>[… min]</dd></div>
+              <div><dt>Betreuung</dt><dd>[…]</dd></div>
+            </dl>
+            <a href="#anfrage" class="link-cta js-request" data-exhibit="dummy-sieben">Dummy Sieben anfragen <span aria-hidden="true">→</span></a>
+          </footer>
+        </div>
+      </article>
+
+      <!-- Projekt 8 (Dummy) -->
+      <article class="project" id="dummy-acht" data-chapter data-exhibit="dummy-acht" data-name="Acht">
+        <div class="project__grid wrap">
+          <header class="project__head">
+            <p class="kicker mono"><span class="js-num"></span> — Exponat</p>
+            <h2 class="project__title">Acht</h2>
+            <p class="project__lead">[Ein kurzer Satz, der Lust macht.]</p>
+          </header>
+          <p class="project__statement" data-words>[Statement: 2–3 kurze Sätze, die das Erlebnis auf den Punkt bringen. Wird beim Scrollen Wort für Wort sichtbar.]</p>
+          <div class="project__body">
+            <p>[2–4 Sätze: Was ist das Exponat, was macht man damit, für welche Veranstaltungen passt es?]</p>
+          </div>
+          <figure class="media m-video" data-cursor="Dummy" data-label="Video hochkant" data-src="" data-poster=""></figure>
+          <figure class="media m-a" data-cursor="Dummy" data-label="Foto A" data-src=""></figure>
+          <figure class="media m-b" data-cursor="Dummy" data-label="Foto B" data-src=""></figure>
+          <figure class="media m-c" data-cursor="Dummy" data-label="Foto C" data-src=""></figure>
+          <footer class="project__foot">
+            <dl class="facts">
+              <div><dt>Personen gleichzeitig</dt><dd>[…]</dd></div>
+              <div><dt>Fläche</dt><dd>[… m²]</dd></div>
+              <div><dt>Strom</dt><dd>[…]</dd></div>
+              <div><dt>Drinnen / draußen</dt><dd>[…]</dd></div>
+              <div><dt>Aufbau</dt><dd>[… min]</dd></div>
+              <div><dt>Betreuung</dt><dd>[…]</dd></div>
+            </dl>
+            <a href="#anfrage" class="link-cta js-request" data-exhibit="dummy-acht">Acht anfragen <span aria-hidden="true">→</span></a>
+          </footer>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ============ WERKSTATT ============ -->
+    <section class="werk" id="werkstatt" data-chapter data-name="Werkstatt">
+      <div class="wrap werk__head">
+        <p class="kicker mono"><span class="js-num"></span> — Werkstatt</p>
+        <h2 class="werk__title">Gelötet. Gesägt. Verkabelt.</h2>
+        <p class="werk__lead" data-reveal>Jedes Exponat entsteht bei uns in der Werkstatt. Alte Radios, Holz, Kilometer Kabel und zu viele Nächte mit dem Lötkolben.</p>
+      </div>
+
+      <div class="collage">
+        <figure class="media media--portrait collage__i c1" data-speed="0.6" data-rot="-4" data-palette="5" data-label="Foto · Lötkolben, Platine, Nahaufnahme" data-src=""></figure>
+        <figure class="media media--landscape collage__i c2" data-speed="1.2" data-rot="3" data-palette="5" data-label="Foto quer · Werkbank mit offenem Radio" data-src=""></figure>
+        <figure class="media media--square collage__i c3" data-speed="0.3" data-rot="-2" data-palette="5" data-label="Foto · Kabelsalat" data-src=""></figure>
+        <figure class="media media--portrait collage__i c4" data-speed="1.6" data-rot="5" data-palette="5" data-label="Foto hochkant · Holzbau, Säge" data-src=""></figure>
+        <figure class="media media--landscape collage__i c5" data-speed="0.8" data-rot="-3" data-palette="5" data-label="Foto quer · Innenleben: Kleinstrechner + Audio-Interface" data-src=""></figure>
+        <figure class="media media--square collage__i c6" data-speed="1.4" data-rot="2" data-palette="5" data-label="Foto · Knöpfe und LEDs vor dem Einbau" data-src=""></figure>
+      </div>
+
+      <!-- Team: 2–4 Personen, Raster passt sich an -->
+      <div class="wrap team">
+        <div class="team__head">
+          <p class="kicker mono">Wer baut das?</p>
+          <h2 class="team__title">Hinter den Maschinen.</h2>
+          <p class="team__lead" data-reveal>[1–2 Sätze über euch als Team: Wer seid ihr, warum baut ihr Maschinen, die Leute zusammenbringen?]</p>
+        </div>
+        <div class="team__grid">
+          <article class="person">
+            <figure class="media person__img" data-palette="5" data-cursor="Elias" data-label="Porträt · Elias an der Werkbank, ungestellt" data-src=""></figure>
+            <h3 class="person__name">Elias</h3>
+            <p class="person__role mono">[Rolle, z. B. Idee, Bau, Elektronik]</p>
+            <p class="person__text">[1–2 Sätze über Elias]</p>
+          </article>
+          <article class="person">
+            <figure class="media person__img" data-palette="5" data-cursor="[Name]" data-label="Porträt · Person 2" data-src=""></figure>
+            <h3 class="person__name">[Name]</h3>
+            <p class="person__role mono">[Rolle]</p>
+            <p class="person__text">[1–2 Sätze]</p>
+          </article>
+          <article class="person">
+            <figure class="media person__img" data-palette="5" data-cursor="[Name]" data-label="Porträt · Person 3" data-src=""></figure>
+            <h3 class="person__name">[Name]</h3>
+            <p class="person__role mono">[Rolle]</p>
+            <p class="person__text">[1–2 Sätze]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REFERENZEN ============ -->
+    <section class="refs" id="referenzen" data-chapter data-name="Referenzen">
+      <div class="wrap">
+        <p class="kicker mono"><span class="js-num"></span> — Referenzen</p>
+        <h2 class="refs__title">Schon unterwegs gewesen.</h2>
+        <ol class="refs__list">
+          <li class="ref"><span class="ref__n mono">01</span><span class="ref__name">Garbicz Festival</span><span class="ref__year mono">[Jahr]</span><span class="ref__ex mono">Technomaschine</span></li>
+          <li class="ref"><span class="ref__n mono">02</span><span class="ref__name">[Veranstaltung]</span><span class="ref__year mono">[Jahr]</span><span class="ref__ex mono">[Exponat]</span></li>
+          <li class="ref"><span class="ref__n mono">03</span><span class="ref__name">[Veranstaltung]</span><span class="ref__year mono">[Jahr]</span><span class="ref__ex mono">[Exponat]</span></li>
+          <li class="ref"><span class="ref__n mono">04</span><span class="ref__name">[Veranstaltung]</span><span class="ref__year mono">[Jahr]</span><span class="ref__ex mono">[Exponat]</span></li>
+          <li class="ref"><span class="ref__n mono">05</span><span class="ref__name">[Veranstaltung]</span><span class="ref__year mono">[Jahr]</span><span class="ref__ex mono">[Exponat]</span></li>
+          <li class="ref"><span class="ref__n mono">06</span><span class="ref__name">[Veranstaltung]</span><span class="ref__year mono">[Jahr]</span><span class="ref__ex mono">[Exponat]</span></li>
+          <li class="ref"><span class="ref__n mono">07</span><span class="ref__name">[Veranstaltung]</span><span class="ref__year mono">[Jahr]</span><span class="ref__ex mono">[Exponat]</span></li>
+          <li class="ref"><span class="ref__n mono">08</span><span class="ref__name">[Veranstaltung]</span><span class="ref__year mono">[Jahr]</span><span class="ref__ex mono">[Exponat]</span></li>
+          <li class="ref"><span class="ref__n mono">09</span><span class="ref__name">[Veranstaltung]</span><span class="ref__year mono">[Jahr]</span><span class="ref__ex mono">[Exponat]</span></li>
+          <li class="ref"><span class="ref__n mono">10</span><span class="ref__name">[Veranstaltung]</span><span class="ref__year mono">[Jahr]</span><span class="ref__ex mono">[Exponat]</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ ANFRAGE ============ -->
+    <section class="anfrage" id="anfrage" data-chapter data-name="Anfrage">
+      <div class="wrap anfrage__grid">
+        <div class="anfrage__intro">
+          <p class="kicker mono"><span class="js-num"></span> — Anfrage</p>
+          <h2 class="anfrage__title">Holt euch die Maschinen.</h2>
+        </div>
+        <div class="anfrage__aside">
+          <p data-reveal>Erzählt uns, was ihr vorhabt. Wir melden uns [innerhalb von 2–3 Tagen] mit allem, was ihr wissen müsst.</p>
+          <p class="mono anfrage__direct" data-reveal>Lieber direkt?<br><a href="mailto:hallo@example.com">[hallo@spielwerk.de]</a></p>
+        </div>
+
+        <!-- INTEGRATION: Versand im eigenen System anschließen (assets/js/main.js → initForm).
+             Die Exponat-Auswahl wird aus allen Abschnitten mit data-exhibit erzeugt. -->
+        <form class="form" novalidate>
+          <fieldset class="form__exhibits">
+            <legend class="mono">Was soll kommen?</legend>
+          </fieldset>
+
+          <div class="form__row">
+            <label class="field"><span class="mono">Datum</span><input type="date" name="datum" required></label>
+            <label class="field"><span class="mono">Ort</span><input type="text" name="ort" placeholder="Stadt, Location" required></label>
+          </div>
+          <div class="form__row">
+            <label class="field"><span class="mono">Anlass</span>
+              <select name="anlass" required>
+                <option value="" disabled selected>Bitte wählen</option>
+                <option>Festival</option>
+                <option>Party / Club</option>
+                <option>Firmenevent</option>
+                <option>Museum / Kultur</option>
+                <option>Privat</option>
+                <option>Anderes</option>
+              </select>
+            </label>
+            <label class="field"><span class="mono">Erwartete Gäste</span>
+              <select name="gaeste">
+                <option value="" selected>Weiß noch nicht</option>
+                <option>bis 100</option>
+                <option>100–500</option>
+                <option>500–2.000</option>
+                <option>über 2.000</option>
+              </select>
+            </label>
+          </div>
+          <div class="form__row">
+            <label class="field"><span class="mono">Name</span><input type="text" name="name" autocomplete="name" required></label>
+            <label class="field"><span class="mono">E-Mail</span><input type="email" name="email" autocomplete="email" required></label>
+          </div>
+          <label class="field"><span class="mono">Erzählt uns mehr</span><textarea name="nachricht" rows="4" placeholder="Wie lange, welche Stimmung, was ist sonst geplant …"></textarea></label>
+
+          <button type="submit" class="btn btn--cta btn--big">Anfrage senden <span aria-hidden="true">→</span></button>
+          <p class="form__error mono" role="alert" hidden>Bitte füllt Datum, Ort, Anlass, Name und E-Mail aus.</p>
+        </form>
+
+        <div class="form-success" hidden>
+          <p class="kicker mono"><span class="led"></span> Signal empfangen</p>
+          <p class="form-success__title">Danke! Wir melden uns bei euch.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__big" aria-hidden="true">Spielwerk</p>
+    <div class="footer__row mono">
+      <span>Handgebaute interaktive Exponate · [Stadt]</span>
+      <nav class="footer__links">
+        <a href="#">[Instagram]</a>
+        <a href="#">[Impressum]</a>
+        <a href="#">[Datenschutz]</a>
+      </nav>
+      <span>© <span class="year"></span></span>
+    </div>
+  </footer>
+
+  <!-- Normale Skripte (keine ES-Module), damit die Seite auch per Doppelklick (file://) läuft -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

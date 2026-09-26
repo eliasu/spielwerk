@@ -1,0 +1,33 @@
+title: Reference
+tabs:
+  main:
+    display: Content
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Event
+              instructions: 'Name der Veranstaltung, z. B. „Garbicz Festival“.'
+              character_limit: 60
+              required: true
+              validate:
+                - required
+          -
+            handle: year
+            field:
+              type: text
+              display: Year
+              instructions: 'Jahr der Veranstaltung, z. B. „2024“.'
+              character_limit: 10
+          -
+            handle: projects
+            field:
+              type: entries
+              display: Projects
+              instructions: 'Welche Projekte dort im Einsatz waren.'
+              collections:
+                - projects
+              mode: select

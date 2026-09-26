@@ -1,0 +1,19 @@
+---
+# Statamic navigation for the footer links.
+navigation: footer
+class: null
+---
+<footer class="site-footer_wrap{{ if view:class }} {{ view:class }}{{ /if }}">
+    <p class="site-footer_mark" aria-hidden="true">{{ site:name }}</p>
+    <div class="site-footer_row text-style-small">
+        <p>Handgebaute interaktive Exponate{{ if contact:city }} · {{ contact:city }}{{ /if }}</p>
+        <nav aria-label="Fußzeile">
+            <ul class="site-footer_links">
+                {{ nav :handle="view:navigation" max_depth="1" }}
+                    {{ unless no_results }}<li><a href="{{ url }}">{{ title }}</a></li>{{ /unless }}
+                {{ /nav }}
+            </ul>
+        </nav>
+        <p>&copy; {{ now format="Y" }}</p>
+    </div>
+</footer>

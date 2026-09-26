@@ -1,0 +1,33 @@
+---
+# Section heading.
+heading: null
+# Text beside the form.
+text: null
+# Address for direct enquiries.
+email: null
+# Handle of the Statamic form.
+form: anfrage
+class: null
+---
+{{# The project choice is built from the `projects` collection. JS: resources/js/components/content-enquiry.ts #}}
+{{ if view:heading }}
+<div class="content-enquiry_wrap{{ if view:class }} {{ view:class }}{{ /if }}" id="anfrage" data-chapter="Anfrage">
+    <div class="content-enquiry_intro">
+        {{ partial:components/paragraph variant="small" class="content-enquiry_kicker" }}<span class="js-chapter-num"></span> — Anfrage{{ /partial:components/paragraph }}
+        {{ partial:components/heading tag="h2" variant="display" }}{{ view:heading }}{{ /partial:components/heading }}
+    </div>
+    <div class="content-enquiry_aside">
+        {{ partial:components/paragraph variant="large" }}{{ view:text }}{{ /partial:components/paragraph }}
+        {{ if view:email }}
+        <p class="content-enquiry_direct text-style-small">Lieber direkt?<br><a href="mailto:{{ view:email }}">{{ view:email }}</a></p>
+        {{ /if }}
+    </div>
+    {{ partial:components/form :handle="view:form" submit_label="Anfrage senden →" success_message="Danke! Wir melden uns bei euch." class="content-enquiry_form" }}
+        {{ partial:components/fieldset legend="Was soll kommen?" variant="inline" legend_style="label" class="content-enquiry_projects" }}
+            {{ collection:projects scope="project" }}
+                {{ partial:components/choice variant="chip" name="projects[]" :value="project:slug" :label="project:short_title ?? project:title" }}
+            {{ /collection:projects }}
+        {{ /partial:components/fieldset }}
+    {{ /partial:components/form }}
+</div>
+{{ /if }}

@@ -1,0 +1,166 @@
+title: Project
+tabs:
+  main:
+    display: Content
+    sections:
+      -
+        display: Text
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Title
+              instructions: 'Name des Projekts, erscheint als große Überschrift.'
+              character_limit: 40
+              required: true
+              validate:
+                - required
+          -
+            handle: short_title
+            field:
+              type: text
+              display: 'Short title'
+              instructions: 'Kurzer Name für die Kapitel-Anzeige oben, die Auswahl im Anfrageformular und den Cursor über den Medien. Leer lassen, um den Titel zu verwenden.'
+              character_limit: 24
+          -
+            handle: year
+            field:
+              type: text
+              display: 'Year built'
+              instructions: 'Baujahr, erscheint in der kleinen Zeile über dem Titel („Exponat · 2023“). Optional.'
+              character_limit: 12
+          -
+            handle: lead
+            field:
+              type: text
+              display: Lead
+              instructions: 'Ein kurzer Satz unter dem Titel, der Lust macht.'
+              character_limit: 80
+              validate:
+                - required
+          -
+            handle: statement
+            field:
+              type: textarea
+              display: Statement
+              instructions: '2–3 kurze Sätze, die das Erlebnis auf den Punkt bringen. Erscheint groß und wird beim Scrollen Wort für Wort sichtbar.'
+              character_limit: 240
+              validate:
+                - required
+          -
+            handle: body
+            field:
+              type: bard
+              display: Text
+              instructions: '2–4 Sätze: Was ist das Exponat, was macht man damit, für welche Veranstaltungen passt es? Fett, kursiv, Links und Listen sind möglich.'
+              buttons:
+                - bold
+                - italic
+                - anchor
+                - unorderedlist
+                - orderedlist
+              toolbar_mode: fixed
+              save_html: true
+      -
+        display: Media
+        instructions: 'Leere Felder zeigen einen Platzhalter. Wo welches Medium erscheint, ergibt sich aus der Position des Projekts in der Liste.'
+        fields:
+          -
+            handle: video
+            field:
+              type: assets
+              display: 'Portrait video'
+              instructions: 'Hochkant-Video (9:16), 5–8 Sekunden als Schleife, ohne Ton. MP4 oder WebM.'
+              container: assets
+              max_files: 1
+              mode: grid
+              validate:
+                - 'mimes:mp4,webm'
+          -
+            handle: poster
+            field:
+              type: assets
+              display: 'Video poster'
+              instructions: 'Standbild aus dem Video, wird gezeigt, bis das Video lädt. Hochkant (9:16).'
+              container: assets
+              max_files: 1
+              mode: grid
+          -
+            handle: image_a
+            field:
+              type: assets
+              display: 'Image A'
+              instructions: 'Großes Foto, meist quer, z. B. eine Totale des Exponats.'
+              container: assets
+              max_files: 1
+              mode: grid
+          -
+            handle: image_b
+            field:
+              type: assets
+              display: 'Image B'
+              instructions: 'Zweites Foto, z. B. ein Detail.'
+              container: assets
+              max_files: 1
+              mode: grid
+          -
+            handle: image_c
+            field:
+              type: assets
+              display: 'Image C'
+              instructions: 'Drittes Foto, z. B. Leute am Exponat.'
+              container: assets
+              max_files: 1
+              mode: grid
+      -
+        display: Facts
+        fields:
+          -
+            handle: facts
+            field:
+              type: grid
+              display: Facts
+              instructions: 'Eckdaten für Veranstalter, z. B. Personen gleichzeitig, Fläche, Strom, Aufbau.'
+              mode: table
+              add_row: 'Add fact'
+              fields:
+                -
+                  handle: label
+                  field:
+                    type: text
+                    display: Label
+                    instructions: 'Bezeichnung, z. B. „Fläche“.'
+                    character_limit: 30
+                    validate:
+                      - required
+                -
+                  handle: value
+                  field:
+                    type: text
+                    display: Value
+                    instructions: 'Wert, z. B. „4 m²“.'
+                    character_limit: 40
+                    validate:
+                      - required
+                -
+                  handle: note
+                  field:
+                    type: text
+                    display: Note
+                    instructions: 'Optionaler Zusatz in kleiner Schrift, z. B. „oder über eure Anlage“.'
+                    character_limit: 40
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              display: Slug
+              instructions: 'Anker in der Adresse (spielwerk.de/#technomaschine) und interner Name für Anfragen.'
+              localizable: true
+              validate:
+                - required

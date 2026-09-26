@@ -6,7 +6,7 @@ tabs:
     sections:
       -
         display: Intro
-        instructions: 'Der erste Bereich der Startseite.'
+        instructions: 'Der erste Bildschirm: der Schriftzug „Spielwerk“ mit drei Hochkant-Videos.'
         fields:
           -
             handle: title
@@ -18,30 +18,135 @@ tabs:
               validate:
                 - required
           -
-            handle: eyebrow
-            field:
-              type: text
-              display: Eyebrow
-              instructions: 'Kurze Zeile über der Überschrift (optional).'
-              character_limit: 40
-          -
-            handle: heading
-            field:
-              type: text
-              display: Heading
-              instructions: 'Hauptüberschrift der Startseite.'
-              character_limit: 80
-              validate:
-                - required
-          -
-            handle: text
+            handle: intro_text
             field:
               type: textarea
               display: Text
-              instructions: 'Ein bis zwei Sätze unter der Überschrift.'
-              character_limit: 300
+              instructions: 'Kurzer Satz unten links. Zeilenumbrüche werden übernommen.'
+              character_limit: 120
+              validate:
+                - required
           -
-            import: buttons
+            handle: intro_meta
+            field:
+              type: textarea
+              display: 'Side note'
+              instructions: 'Kleine Zeile unten rechts (nur auf größeren Bildschirmen). Zeilenumbrüche werden übernommen.'
+              character_limit: 80
+          -
+            handle: intro_cards
+            field:
+              type: grid
+              display: Cards
+              instructions: 'Genau drei Hochkant-Videos: links, Mitte (groß), rechts.'
+              mode: stacked
+              min_rows: 3
+              max_rows: 3
+              fields:
+                -
+                  handle: video
+                  field:
+                    type: assets
+                    display: 'Video'
+                    instructions: 'Hochkant-Video (9:16), 5–8 Sekunden als Schleife, ohne Ton. MP4 oder WebM.'
+                    container: assets
+                    max_files: 1
+                    mode: grid
+                    validate:
+                      - 'mimes:mp4,webm'
+                -
+                  handle: poster
+                  field:
+                    type: assets
+                    display: 'Poster'
+                    instructions: 'Standbild aus dem Video (9:16).'
+                    container: assets
+                    max_files: 1
+                    mode: grid
+                -
+                  handle: label
+                  field:
+                    type: text
+                    display: Label
+                    instructions: 'Kurzer Name, der am Cursor erscheint, z. B. „Kaleidoskop“.'
+                    character_limit: 24
+      -
+        display: Werkstatt
+        fields:
+          -
+            handle: werkstatt_heading
+            field:
+              type: text
+              display: Heading
+              instructions: 'Große Überschrift des Werkstatt-Abschnitts.'
+              character_limit: 60
+          -
+            handle: werkstatt_text
+            field:
+              type: textarea
+              display: Text
+              instructions: '1–2 Sätze darüber, wie die Exponate entstehen.'
+              character_limit: 240
+          -
+            handle: collage
+            field:
+              type: assets
+              display: Collage
+              instructions: 'Sechs Werkstattfotos in dieser Reihenfolge: hochkant, quer, quadratisch, hochkant, quer, quadratisch.'
+              container: assets
+              max_files: 6
+              mode: grid
+      -
+        display: Team
+        fields:
+          -
+            handle: team_eyebrow
+            field:
+              type: text
+              display: Eyebrow
+              instructions: 'Kleine Zeile über der Überschrift.'
+              character_limit: 40
+          -
+            handle: team_heading
+            field:
+              type: text
+              display: Heading
+              instructions: 'Überschrift des Team-Abschnitts. Die Personen kommen aus der Collection „Team“.'
+              character_limit: 60
+          -
+            handle: team_text
+            field:
+              type: textarea
+              display: Text
+              instructions: '1–2 Sätze über euch als Team.'
+              character_limit: 240
+      -
+        display: References
+        fields:
+          -
+            handle: references_heading
+            field:
+              type: text
+              display: Heading
+              instructions: 'Überschrift der Referenzliste. Die Einträge kommen aus der Collection „Referenzen“.'
+              character_limit: 60
+      -
+        display: Enquiry
+        fields:
+          -
+            handle: enquiry_heading
+            field:
+              type: text
+              display: Heading
+              instructions: 'Überschrift über dem Anfrageformular.'
+              character_limit: 60
+          -
+            handle: enquiry_text
+            field:
+              type: textarea
+              display: Text
+              instructions: 'Kurzer Text neben dem Formular, z. B. wie schnell ihr antwortet. Die E-Mail-Adresse darunter kommt aus Globals → Kontakt.'
+              character_limit: 240
   seo:
     display: SEO
     sections:

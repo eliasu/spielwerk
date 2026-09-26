@@ -1,0 +1,27 @@
+---
+# Small line above the heading.
+eyebrow: null
+# Section heading.
+heading: null
+# Lead text, sticky beside the people.
+text: null
+class: null
+---
+{{# People come from the `team` collection. JS: resources/js/components/content-team.ts #}}
+{{ if view:heading }}
+<div class="content-team_wrap{{ if view:class }} {{ view:class }}{{ /if }}">
+    {{ partial:components/paragraph variant="small" class="content-team_eyebrow" }}{{ view:eyebrow }}{{ /partial:components/paragraph }}
+    {{ partial:components/heading tag="h2" variant="display" class="content-team_heading" }}{{ view:heading }}{{ /partial:components/heading }}
+    {{ partial:components/paragraph variant="large" max_width="34" class="content-team_text" }}{{ view:text }}{{ /partial:components/paragraph }}
+    <div class="content-team_list">
+        {{ collection:team scope="person" }}
+        <article class="content-team_person">
+            {{ partial:components/media :file="person:portrait" :label="'Porträt · ' + person:title" :cursor="person:title" palette="5" class="content-team_portrait" }}
+            {{ partial:components/heading tag="h3" variant="h4" class="content-team_name" }}{{ person:title }}{{ /partial:components/heading }}
+            {{ partial:components/paragraph variant="small" class="content-team_role" }}{{ person:role }}{{ /partial:components/paragraph }}
+            {{ partial:components/paragraph max_width="36" class="content-team_person-text" }}{{ person:text }}{{ /partial:components/paragraph }}
+        </article>
+        {{ /collection:team }}
+    </div>
+</div>
+{{ /if }}

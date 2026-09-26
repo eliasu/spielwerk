@@ -115,4 +115,15 @@ return [
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Enquiry Recipient
+    |--------------------------------------------------------------------------
+    |
+    | Where submissions of the "anfrage" form are sent (resources/forms).
+    |
+    */
+
+    'anfrage' => env('MAIL_ANFRAGE', 'hallo@spielwerk.de'),
+
 ];

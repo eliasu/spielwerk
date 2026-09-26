@@ -1,0 +1,22 @@
+---
+# Section heading.
+heading: null
+class: null
+---
+{{# Entries come from the `references` collection. JS: resources/js/components/content-references.ts #}}
+{{ if view:heading }}
+<div class="content-references_wrap{{ if view:class }} {{ view:class }}{{ /if }}" data-chapter="Referenzen">
+    {{ partial:components/paragraph variant="small" class="content-references_kicker" }}<span class="js-chapter-num"></span> — Referenzen{{ /partial:components/paragraph }}
+    {{ partial:components/heading tag="h2" variant="display" }}{{ view:heading }}{{ /partial:components/heading }}
+    <ol class="content-references_list">
+        {{ collection:references scope="ref" }}
+        <li class="content-references_item">
+            <span class="content-references_number text-style-small">{{ if count < 10 }}0{{ /if }}{{ count }}</span>
+            <span class="content-references_name text-style-h2">{{ ref:title }}</span>
+            <span class="content-references_year text-style-small">{{ ref:year }}</span>
+            <span class="content-references_projects text-style-small">{{ if ref:projects }}{{ ref:projects scope="project" }}{{ project:short_title ?? project:title }}{{ unless last }}, {{ /unless }}{{ /ref:projects }}{{ /if }}</span>
+        </li>
+        {{ /collection:references }}
+    </ol>
+</div>
+{{ /if }}

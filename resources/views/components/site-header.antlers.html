@@ -1,0 +1,22 @@
+---
+# Link target of the call-to-action button.
+cta_href: /#anfrage
+class: null
+---
+{{# JS: resources/js/components/site-header.ts (chapter indicator, light/dark mode) #}}
+<header class="site-header_wrap{{ if view:class }} {{ view:class }}{{ /if }}">
+    <div class="site-header_blend">
+        <a class="site-header_logo" href="/" aria-label="{{ site:name }} – zur Startseite">{{ site:name }}</a>
+        <p class="site-header_now text-style-small" aria-live="polite" hidden>
+            <span class="site-header_num"></span>
+            <span class="site-header_name"></span>
+        </p>
+    </div>
+    <div class="site-header_actions">
+        <button class="site-header_mode text-style-small" type="button" aria-pressed="false" aria-label="Dunkles Design einschalten">
+            <span class="site-header_dot" aria-hidden="true"></span>
+            <span class="site-header_mode-label">Hell</span>
+        </button>
+        {{ partial:components/button element="link" :href="view:cta_href" class="site-header_cta" }}Anfragen{{ /partial:components/button }}
+    </div>
+</header>

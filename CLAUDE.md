@@ -20,7 +20,15 @@ ignore any Webflow Lumos skill. No Tailwind.
   footer, accordion, accordion-item, dropdown, marquee, modal, slider, tabs,
   tab-link, form, input, select, choice, fieldset, textarea, range
 - Blocks: none (mode A)
-- Extensions: none yet
+- Import: website from `import/`, record in IMPORT.md
+- Extensions (all in `resources/css/site.css`, `@layer base`): swatches
+  `--light-400/500`, `--dark-500/600` (section tones); `--primary-semibold`,
+  `--primary-extrabold`; `--secondary-family` (IBM Plex Mono) with
+  `--secondary-regular` and trims; `--letter-spacing-tighter`, `-wide`;
+  `--display/h2/h3/h4-font-stretch` with their rules; `--text-3` (82 % text);
+  `--tone-duration/-ease`; `html[data-tone]` tone overrides (light and dark)
+  with a registered `--background` for the transition; `html { overflow-x: clip }`;
+  Lenis rules. `text-style-small` is the mono label style.
 
 The three files in `resources/css/lumos/` started as verbatim copies. Tokens
 are edited there. To upgrade, run a three-way merge against the commit above,
@@ -89,8 +97,10 @@ sizes and button styles are fixed in templates.
 Mode A: pages are hand-built templates from partials.
 
 - Blueprints so far: `page` (title + Bard, template `pages/page`, the default
-  for new pages) and `home` (intro: eyebrow, heading, text, buttons; template
-  `pages/home`).
+  for new pages) and `home` (intro, Werkstatt, team, references and enquiry
+  texts; template `pages/home`). Collections `projects`, `team`,
+  `references` (orderable, no routes); global `contact`; form `anfrage`.
+  See IMPORT.md.
 - One blueprint per page type in `resources/blueprints/collections/pages/`,
   each with a hidden `template` field defaulting to its template, and the `seo`
   fieldset on an SEO tab.

@@ -1,0 +1,57 @@
+.site-cursor_wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin: -0.3125rem 0 0 -0.3125rem;
+  border-radius: 50%;
+  background-color: var(--heading-accent);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    width 0.35s var(--tone-ease),
+    height 0.35s var(--tone-ease),
+    margin 0.35s var(--tone-ease),
+    background-color 0.35s;
+  &.is-visible {
+    opacity: 1;
+  }
+  &.is-link {
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: -1.375rem 0 0 -1.375rem;
+    border: var(--border-width) solid var(--heading-accent);
+    background-color: color-mix(in srgb, var(--heading-accent) 25%, transparent);
+  }
+  &.is-media {
+    width: 6rem;
+    height: 6rem;
+    margin: -3rem 0 0 -3rem;
+  }
+}
+
+.site-cursor_label {
+  padding: 0.4rem;
+  color: var(--light-300);
+  font-family: var(--secondary-family);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.2s;
+  .site-cursor_wrap.is-media & {
+    opacity: 1;
+  }
+}
+
+@media (pointer: fine) {
+  .has-cursor :is(*, a, button, label) {
+    cursor: none;
+  }
+}

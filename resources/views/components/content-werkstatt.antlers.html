@@ -1,0 +1,26 @@
+---
+# Section heading.
+heading: null
+# Lead text beside the heading.
+text: null
+# Up to six images: portrait, landscape, square, portrait, landscape, square.
+images: null
+class: null
+---
+{{# JS: resources/js/components/content-werkstatt.ts #}}
+{{ _labels = ['Foto hochkant', 'Foto quer', 'Foto quadratisch', 'Foto hochkant', 'Foto quer', 'Foto quadratisch'] }}
+{{ if view:heading }}
+<div class="content-werkstatt_wrap{{ if view:class }} {{ view:class }}{{ /if }}" data-chapter="Werkstatt">
+    <div class="content-werkstatt_head">
+        {{ partial:components/paragraph variant="small" class="content-werkstatt_kicker" }}<span class="js-chapter-num"></span> — Werkstatt{{ /partial:components/paragraph }}
+        {{ partial:components/heading tag="h2" variant="display" }}{{ view:heading }}{{ /partial:components/heading }}
+        {{ partial:components/paragraph variant="large" max_width="32" class="content-werkstatt_text" }}{{ view:text }}{{ /partial:components/paragraph }}
+    </div>
+    <div class="content-werkstatt_collage">
+        {{ loop from="0" to="5" }}
+            {{ _image = view:images[value] ?? null }}
+            {{ partial:components/media :file="_image" :label="_labels[value]" palette="5" :class="'content-werkstatt_item is-' + (value + 1)" }}
+        {{ /loop }}
+    </div>
+</div>
+{{ /if }}

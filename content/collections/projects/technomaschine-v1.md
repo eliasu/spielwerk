@@ -1,0 +1,25 @@
+---
+id: 07964ca7-2eb2-459d-9249-0b1c42d88467
+blueprint: "project"
+title: "Technomaschine V1"
+year: "[Baujahr]"
+lead: "Die erste. Das Experiment, mit dem alles anfing."
+statement: "Ein Radio, ein paar Regler, fünf Kopfhörer – und die Frage, ob Fremde ohne ein Wort zusammen Musik machen. Sie tun es."
+body: "<p>[2–3 Sätze: Wie ist V1 entstanden, was war neu, wo lief sie zuerst? Was unterscheidet sie im Einsatz von V2?]</p>"
+facts:
+  - label: "Personen gleichzeitig"
+    value: "[2–8]"
+  - label: "Hören"
+    value: "5 Kopfhörer, Silent Disco"
+    note: "oder über eure Anlage"
+  - label: "Fläche"
+    value: "[… m²]"
+  - label: "Strom"
+    value: "[1× 230 V]"
+  - label: "Drinnen / draußen"
+    value: "[…]"
+  - label: "Aufbau"
+    value: "[… min]"
+  - label: "Betreuung"
+    value: "[inklusive / optional]"
+---

@@ -1,0 +1,8 @@
+title: Anfrage
+honeypot: winnie
+store: true
+email:
+  -
+    to: '{{ config:mail.anfrage }}'
+    subject: 'Neue Anfrage von {{ name }}'
+    reply_to: '{{ email }}'

@@ -1,0 +1,40 @@
+title: Person
+tabs:
+  main:
+    display: Content
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Name
+              instructions: 'Vorname oder voller Name.'
+              character_limit: 40
+              required: true
+              validate:
+                - required
+          -
+            handle: role
+            field:
+              type: text
+              display: Role
+              instructions: 'Wofür die Person steht, z. B. „Idee, Bau, Elektronik“.'
+              character_limit: 60
+          -
+            handle: text
+            field:
+              type: textarea
+              display: Text
+              instructions: '1–2 Sätze über die Person.'
+              character_limit: 240
+          -
+            handle: portrait
+            field:
+              type: assets
+              display: 'Portrait'
+              instructions: 'Porträt im Hochformat (4:5), am besten ungestellt in der Werkstatt.'
+              container: assets
+              max_files: 1
+              mode: grid

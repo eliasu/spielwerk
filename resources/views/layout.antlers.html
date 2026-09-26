@@ -1,16 +1,23 @@
-{{# Page theme and nav overlap come from the template's front matter: `theme: dark`, `overlap: true`. #}}
+{{# Page theme comes from the template's front matter: `theme: dark`. Light/dark mode is set before first paint from the visitor's choice or system setting. #}}
 <!doctype html>
 <html lang="{{ site:short_locale }}"{{ if view:theme && view:theme != 'inherit' }} class="theme-{{ view:theme }}"{{ /if }}>
     <head>
         {{ partial:components/base-head :title="title ?? view:title" :description="meta_description" :image="og_image" :noindex="noindex || response_code >= 400" }}
+        <meta name="theme-color" content="#eee7da">
+        <script>
+            try { var m = localStorage.getItem('spielwerk-mode'); } catch (e) {}
+            if ((m || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark') document.documentElement.classList.add('theme-dark');
+        </script>
         {{ vite src="resources/js/site.js|resources/css/site.css" }}
     </head>
     <body>
         {{ partial:components/skip-link }}
-        {{ partial:components/nav :overlap="view:overlap" }}
+        {{ partial:components/site-header }}
         <main id="main" tabindex="-1">
             {{ template_content }}
         </main>
-        {{ partial:components/footer }}
+        {{ partial:components/site-footer }}
+        <div class="site-progress" aria-hidden="true"></div>
+        <div class="site-cursor_wrap" aria-hidden="true"><span class="site-cursor_label"></span></div>
     </body>
 </html>

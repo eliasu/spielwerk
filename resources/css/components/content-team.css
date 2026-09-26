@@ -1,0 +1,68 @@
+.content-team_wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: clamp(2rem, 6vh, 4.5rem) clamp(1.5rem, 6vw, 7.5rem);
+  width: 100%;
+  padding-block: 10vh;
+  & > * {
+    margin: 0;
+  }
+  @media (width >= 64rem) {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+.content-team_eyebrow,
+.content-team_heading {
+  grid-column: 1 / -1;
+}
+
+.content-team_eyebrow {
+  margin-bottom: -1em;
+  color: var(--text-2);
+}
+
+.content-team_text {
+  @media (width >= 64rem) {
+    position: sticky;
+    top: 22vh;
+  }
+}
+
+.content-team_list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 3rem);
+}
+
+.content-team_person {
+  &:nth-child(even) {
+    margin-top: 6vh;
+    @media (width >= 64rem) {
+      margin-top: 12vh;
+    }
+  }
+  & > * {
+    margin: 0;
+  }
+}
+
+.content-team_portrait {
+  margin-bottom: var(--space-3);
+}
+
+.content-team_name {
+  font-weight: var(--primary-extrabold);
+  font-stretch: var(--display-font-stretch);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.content-team_role {
+  margin-block: 0.7em 0.8em;
+  color: var(--text-2);
+}
+
+.content-team_person-text {
+  color: var(--text-3);
+}

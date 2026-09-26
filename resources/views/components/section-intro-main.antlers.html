@@ -1,0 +1,31 @@
+---
+# Text below the title, bottom left. Line breaks are kept.
+text: null
+# Small note, bottom right. Line breaks are kept.
+meta: null
+# Three portrait videos: rows with `video`, `poster`, `label`.
+cards: null
+class: null
+---
+{{# JS: resources/js/components/section-intro-main.ts #}}
+{{ _positions = ['left', 'main', 'right'] }}{{ _palettes = [2, 0, 3] }}
+<section class="section-intro_wrap{{ if view:class }} {{ view:class }}{{ /if }}" data-chapter="Intro">
+    <div class="section-intro_stage">
+        <h1 class="section-intro_title" aria-label="{{ site:name }}">
+            <span class="section-intro_word" aria-hidden="true">Spiel</span>
+            <span class="section-intro_word is-accent" aria-hidden="true">werk</span>
+        </h1>
+        {{ if view:cards }}
+        <div class="section-intro_cards">
+            {{ view:cards scope="card" limit="3" }}
+                {{ partial:components/media :file="card:video" :poster="card:poster" :label="card:label" :cursor="card:label" :palette="_palettes[index]" :class="'section-intro_card is-' + _positions[index]" loading="eager" }}
+            {{ /view:cards }}
+        </div>
+        {{ /if }}
+        <div class="section-intro_foot">
+            {{ partial:components/paragraph variant="h6" class="section-intro_text" }}{{ view:text | nl2br }}{{ /partial:components/paragraph }}
+            {{ partial:components/paragraph variant="small" class="section-intro_meta" }}{{ view:meta | nl2br }}{{ /partial:components/paragraph }}
+            <p class="section-intro_hint text-style-small" aria-hidden="true"><span>Scrollen</span><i></i></p>
+        </div>
+    </div>
+</section>

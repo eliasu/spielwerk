@@ -1,0 +1,27 @@
+---
+# Image or video asset. Omit to show the placeholder.
+file: null
+# Poster image for a video.
+poster: null
+# Placeholder text, shown while no file is set.
+label: null
+# Name shown beside the custom cursor.
+cursor: null
+# Placeholder colours: 0–5. Unset, the parent's --media-* colours apply.
+palette: null
+# Loading behavior for images: lazy, eager.
+loading: lazy
+class: null
+---
+<figure class="media_wrap{{ if view:palette !== null }} palette-{{ view:palette }}{{ /if }}{{ if view:class }} {{ view:class }}{{ /if }}"{{ if view:cursor }} data-cursor="{{ view:cursor }}"{{ /if }}>
+    {{ if view:file:is_video }}
+        {{ partial:components/video :file="view:file" :poster="view:poster" variant="auto" class="media_file" }}
+    {{ elseif view:file }}
+        {{ partial:components/img :image="view:file" :loading="view:loading" class="media_file" }}
+    {{ else }}
+        <div class="media_placeholder" aria-hidden="true">
+            <span class="media_tag">Platzhalter</span>
+            <span class="media_label">{{ view:label ?? 'Bild / Video' }}</span>
+        </div>
+    {{ /if }}
+</figure>

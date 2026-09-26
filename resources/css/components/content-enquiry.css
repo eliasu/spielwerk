@@ -1,0 +1,118 @@
+.content-enquiry_wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: clamp(2.5rem, 8vh, 6rem) clamp(2rem, 7vw, 8.75rem);
+  width: 100%;
+  @media (width >= 64rem) {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+.content-enquiry_intro {
+  grid-column: 1 / -1;
+  & > * {
+    margin: 0;
+  }
+}
+
+.content-enquiry_kicker {
+  margin-bottom: 1.4em;
+  color: var(--text-2);
+}
+
+.content-enquiry_aside {
+  display: grid;
+  gap: 1.2em;
+  max-width: 34ch;
+  & > * {
+    margin: 0;
+  }
+  @media (width >= 64rem) {
+    position: sticky;
+    top: 22vh;
+  }
+}
+
+.content-enquiry_direct a {
+  text-decoration: none;
+}
+
+/* ========== Form ========== */
+
+.content-enquiry_form {
+  & .form_fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    @media (width >= 48rem) {
+      grid-template-columns: 1fr 1fr;
+    }
+    & > :is(.form-fieldset, .form-textarea, .button-wrapper) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  & .form-fieldset:not(:has(.form-choice)) {
+    display: none;
+  }
+
+  & .field-label,
+  & .form-fieldset_legend {
+    font-family: var(--text-small-font-family);
+    font-size: var(--text-small);
+    letter-spacing: var(--text-small-letter-spacing);
+    text-transform: var(--text-small-text-transform);
+    color: var(--text-2);
+  }
+
+  & .form-fieldset_legend {
+    margin-bottom: var(--space-3);
+  }
+
+  & .field-control {
+    --_field-pad-block: 0.4em;
+    --_field-pad-inline: 0;
+    font-size: 1.25rem;
+    background-color: transparent;
+    border: 0;
+    border-bottom: var(--border-width) solid color-mix(in srgb, var(--text) 35%, transparent);
+    border-radius: 0;
+    &::placeholder {
+      color: color-mix(in srgb, var(--text) 35%, transparent);
+    }
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        background-color: transparent;
+      }
+    }
+    &:focus-visible {
+      border-bottom-color: var(--heading-accent);
+      outline: none;
+    }
+  }
+
+  & .form-choice.chip {
+    font-weight: var(--primary-semibold);
+    background-color: transparent;
+    border-color: color-mix(in srgb, var(--text) 30%, transparent);
+    & .form-choice_mark {
+      --_mark: var(--border);
+      --_mark-chosen: var(--heading-accent);
+    }
+  }
+
+  & .button-wrapper .button_wrap {
+    padding: 1.2em 2em;
+    font-size: 1.125rem;
+  }
+
+  & .form_note-sent {
+    padding: 4vh 0 0;
+    border: 0;
+    font-size: clamp(2.25rem, 4.4vw, 5rem);
+    font-weight: var(--primary-extrabold);
+    line-height: 0.95;
+    letter-spacing: var(--letter-spacing-tighter);
+  }
+}

@@ -1,0 +1,77 @@
+title: Anfrage
+fields:
+  -
+    handle: projects
+    field:
+      type: checkboxes
+      display: 'Was soll kommen?'
+      instructions: 'Die Auswahl wird im Formular aus der Collection „Projekte“ erzeugt.'
+  -
+    handle: datum
+    field:
+      type: text
+      input_type: date
+      display: Datum
+      width: 50
+      validate:
+        - required
+  -
+    handle: ort
+    field:
+      type: text
+      display: Ort
+      placeholder: 'Stadt, Location'
+      width: 50
+      validate:
+        - required
+  -
+    handle: anlass
+    field:
+      type: select
+      display: Anlass
+      width: 50
+      options:
+        Festival: Festival
+        'Party / Club': 'Party / Club'
+        Firmenevent: Firmenevent
+        'Museum / Kultur': 'Museum / Kultur'
+        Privat: Privat
+        Anderes: Anderes
+      validate:
+        - required
+  -
+    handle: gaeste
+    field:
+      type: select
+      display: 'Erwartete Gäste'
+      width: 50
+      placeholder: 'Weiß noch nicht'
+      options:
+        'bis 100': 'bis 100'
+        100–500: 100–500
+        500–2.000: 500–2.000
+        'über 2.000': 'über 2.000'
+  -
+    handle: name
+    field:
+      type: text
+      display: Name
+      width: 50
+      validate:
+        - required
+  -
+    handle: email
+    field:
+      type: text
+      input_type: email
+      display: E-Mail
+      width: 50
+      validate:
+        - required
+        - email
+  -
+    handle: nachricht
+    field:
+      type: textarea
+      display: 'Erzählt uns mehr'
+      placeholder: 'Wie lange, welche Stimmung, was ist sonst geplant …'
