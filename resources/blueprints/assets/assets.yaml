@@ -1,0 +1,10 @@
+title: Asset
+fields:
+  -
+    handle: alt
+    field:
+      type: text
+      display: 'Alt text'
+      instructions: 'Beschreibt, was auf dem Bild zu sehen ist – für Menschen, die das Bild nicht sehen können, und für Suchmaschinen. Ein kurzer Satz genügt.'
+      validate:
+        - required
